@@ -7,6 +7,7 @@ export async function Footer({ s }: { s: Settings }) {
   const { data: posts } = await getPosts(3)
   return (
     <footer className="foot">
+      <div className="w"><p className="fbrand" aria-hidden="true" data-reveal>{s.name}</p></div>
       <div className="w fg">
         <div>
           <h3>Toko kami</h3>

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/plus-jakarta-sans'
 import './globals.css'
 import { CartProvider } from '@/components/Cart'
 import { Header } from '@/components/Header'
@@ -21,12 +22,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const s = await getSettings()
   return (
     <html lang="id">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
       <body>
         <a className="skip" href="#main">Lewati ke konten</a>
         <CartProvider>

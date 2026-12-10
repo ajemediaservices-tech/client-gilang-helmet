@@ -19,6 +19,12 @@ export function Header({ name, logo }: { name: string; logo: string }) {
   const [menu, setMenu] = useState(false)
   const [dd, setDd] = useState(false)
   const ddRef = useRef<HTMLDivElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8)
+    on(); window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
 
   useEffect(() => { setMenu(false); setDd(false) }, [path])
   useEffect(() => {
@@ -29,7 +35,7 @@ export function Header({ name, logo }: { name: string; logo: string }) {
   }, [])
 
   return (
-    <header className="top">
+    <header className={'top' + (scrolled ? ' scrolled' : '')}>
       <div className="w hb">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Link className="logo" href="/">{logo ? <img src={logo} alt={name} width={120} height={40} /> : name}</Link>
@@ -53,7 +59,7 @@ export function Header({ name, logo }: { name: string; logo: string }) {
           </Link>
           <Link className="ib" href="/keranjang" aria-label={`Keranjang, ${count} barang`}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
-            {ready && count > 0 ? <b>{count}</b> : null}
+            {ready && count > 0 ? <b key={count}>{count}</b> : null}
           </Link>
           <button className="ib mt" type="button" aria-label={menu ? 'Tutup menu' : 'Buka menu'} aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 7h18M3 12h18M3 17h18" />}</svg>

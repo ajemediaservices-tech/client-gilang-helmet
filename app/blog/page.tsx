@@ -18,9 +18,9 @@ export default async function Blog() {
   return (
     <section className="w band">
       <h1 style={{ marginBottom: 28 }}>Blog</h1>
-      <Link className="bf" href={`/blog/${f.slug}`}><Cover url={f.cover_url} /><div><span className="note">{fdate(f.published_at)}</span><h2>{f.title}</h2><p>{f.excerpt}</p><span style={{ fontWeight: 600, textDecoration: 'underline' }}>Baca artikel</span></div></Link>
+      <Link className="bf" data-reveal href={`/blog/${f.slug}`}><Cover url={f.cover_url} /><div><span className="note">{fdate(f.published_at)}</span><h2>{f.title}</h2><p>{f.excerpt}</p><span style={{ fontWeight: 600, textDecoration: 'underline' }}>Baca artikel</span></div></Link>
       {rest.length ? <div className="bl">{rest.map((p) => (
-        <Link key={p.id} href={`/blog/${p.slug}`}><Cover url={p.cover_url} /><h3>{p.title}</h3><span className="note">{fdate(p.published_at)}</span><p className="note">{p.excerpt}</p></Link>
+        <Link key={p.id} href={`/blog/${p.slug}`} data-reveal><Cover url={p.cover_url} /><h3>{p.title}</h3><span className="note">{fdate(p.published_at)}</span><p className="note">{p.excerpt}</p></Link>
       ))}</div> : null}
     </section>
   )

@@ -4,12 +4,13 @@ Toko online helm dan perlengkapan berkendara: katalog, keranjang, checkout, hala
 
 - Next.js 16 (App Router, Server Actions, `proxy.ts`), React 19, TypeScript
 - Supabase: Postgres + RLS, Auth (login admin), Storage (gambar produk/banner/artikel, bukti bayar)
-- Desain hitam putih, huruf Anton (judul) dan Archivo (teks)
+- Desain hitam putih, huruf Plus Jakarta Sans (self-hosted lewat @fontsource-variable), motion scroll berbasis CSS
 
 ## Menyiapkan
 
 1. **Buat project Supabase**, lalu buka SQL Editor dan jalankan berurutan:
    - `supabase/migrations/20261210000000_toko_helm.sql` (tabel, RLS, fungsi checkout, bucket storage)
+   - `supabase/migrations/20261210010000_grants.sql` (izin tabel untuk role API; tanpa ini muncul "permission denied for table")
    - `supabase/seed.sql` (data contoh: 12 produk, 3 artikel, baris pengaturan)
 
    Atau dengan Supabase CLI: `supabase link --project-ref <ref>` lalu `supabase db push` dan jalankan seed.

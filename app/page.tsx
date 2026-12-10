@@ -3,6 +3,7 @@ import { HeroSlider } from '@/components/HeroSlider'
 import { ProductGrid } from '@/components/ProductCard'
 import { getBanners, getPosts, getProducts } from '@/lib/data'
 import { fdate } from '@/lib/format'
+import { CATEGORIES } from '@/lib/types'
 
 export const revalidate = 60
 
@@ -23,9 +24,12 @@ export default async function Home() {
   return (
     <>
       <HeroSlider banners={banners} />
+      <nav className="cats" aria-label="Kategori produk">
+        {Object.entries(CATEGORIES).map(([k, v]) => <Link key={k} href={`/produk?kategori=${k}`}><span>{v}</span><small>Lihat</small></Link>)}
+      </nav>
       <section className="w band" aria-labelledby="st">
-        <div className="sh">
-          <h1 id="st" style={{ fontSize: 'clamp(28px,3.4vw,38px)' }}>Seri terbaru, {month}</h1>
+        <div className="st" data-reveal>
+          <h1 id="st" className="d" style={{ fontSize: 'clamp(26px,3vw,36px)' }}>Seri terbaru, {month}</h1>
           <form className="srch" action="/produk" role="search">
             <label htmlFor="hq" className="sr">Cari produk</label>
             <input id="hq" name="q" type="search" placeholder="Cari produk" />
@@ -35,23 +39,23 @@ export default async function Home() {
         {products.error ? <div className="empty"><h3>Katalog gagal dimuat</h3><p>Coba muat ulang halaman sebentar lagi.</p></div>
           : products.data.length ? <ProductGrid items={products.data} />
           : <div className="empty"><h3>Belum ada produk</h3><p>Produk yang ditambahkan di admin akan tampil di sini.</p></div>}
-        <p style={{ textAlign: 'center', marginTop: 36 }}><Link className="btn g" href="/produk">Lihat semua produk</Link></p>
+        <p style={{ marginTop: 40 }}><Link className="btn g" href="/produk">Lihat semua produk</Link></p>
       </section>
       <hr className="rule" />
       <section className="w band faq fq" id="faq" aria-labelledby="fqh">
-        <div>
+        <div data-reveal>
           <h2 id="fqh">Pertanyaan yang sering ditanyakan</h2>
           <p style={{ marginTop: 16 }}><Link href="/hubungi-kami">Pertanyaan lain? Hubungi kami</Link></p>
         </div>
-        <div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><div className="a">{a}</div></details>)}</div>
+        <div data-reveal>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><div className="a">{a}</div></details>)}</div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }} />
       </section>
       <hr className="rule" />
       <section className="w band" aria-labelledby="bh">
-        <div className="sh"><h2 id="bh">Dari blog</h2><Link href="/blog">Semua artikel</Link></div>
+        <div className="st" data-reveal><h2 id="bh">Dari blog</h2><Link href="/blog">Semua artikel</Link></div>
         {posts.data.length ? (
           <div className="pl">{posts.data.map((p) => (
-            <Link className="pc" key={p.id} href={`/blog/${p.slug}`}><span className="note">{fdate(p.published_at)}</span><h3>{p.title}</h3><p className="note">{p.excerpt}</p></Link>
+            <Link className="pc" data-reveal key={p.id} href={`/blog/${p.slug}`}><span className="note">{fdate(p.published_at)}</span><h3>{p.title}</h3><p className="note">{p.excerpt}</p></Link>
           ))}</div>
         ) : <div className="empty"><h3>Belum ada artikel</h3><p>Artikel yang ditulis di admin akan tampil di sini.</p></div>}
       </section>

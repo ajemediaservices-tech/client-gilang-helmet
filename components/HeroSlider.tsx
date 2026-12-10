@@ -31,24 +31,24 @@ export function HeroSlider({ banners }: { banners: Banner[] }) {
               </div>
             </div>
           )) : (
-            <div className="sd" role="group" aria-roledescription="slide" aria-label="Katalog">
-              <div>
+            <div className="sd def" role="group" aria-roledescription="slide" aria-label="Katalog">
+              <div className="tx">
                 <h2>Helm dan perlengkapan berkendara</h2>
-                <p>Helm, sarung tangan, goggle, dan aksesoris. Pilih ukuran, bayar lewat transfer atau QRIS, dan pesanan dikonfirmasi lewat WhatsApp.</p>
-                <Link className="btn" href="/produk">Lihat katalog</Link>
+                <p>Helm, sarung tangan, goggle, dan aksesoris. Pilih ukuran, bayar lewat transfer atau QRIS, pesanan dikonfirmasi lewat WhatsApp.</p>
+                <div><Link className="btn" href="/produk">Lihat katalog</Link></div>
               </div>
-              <BigHelmet />
+              <div className="pic"><BigHelmet className="" /></div>
             </div>
           )}
         </div>
+        {n > 1 ? (
+          <div className="sn">
+            <button type="button" onClick={() => go(-1)} aria-label="Slide sebelumnya">&#8249;</button>
+            <span aria-live="polite">{i + 1} / {n}</span>
+            <button type="button" onClick={() => go(1)} aria-label="Slide berikutnya">&#8250;</button>
+          </div>
+        ) : null}
       </section>
-      {n > 1 ? (
-        <div className="sn">
-          <button type="button" onClick={() => go(-1)} aria-label="Slide sebelumnya">&#8249;</button>
-          <span aria-live="polite">{i + 1} / {n}</span>
-          <button type="button" onClick={() => go(1)} aria-label="Slide berikutnya">&#8250;</button>
-        </div>
-      ) : null}
     </>
   )
 }
