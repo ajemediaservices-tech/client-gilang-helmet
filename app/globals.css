@@ -49,8 +49,9 @@ legend{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-siz
 .check{display:flex;gap:10px;align-items:center;font-weight:500}
 
 /* header: logo kiri, menu tengah, ikon kanan, satu garis tipis */
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
-.top.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(0,0,0,.35)}
+/* navbar selalu hitam solid, apa pun seksi di bawahnya (token gelap dari .sec-d) */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);color:var(--ink);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.top.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
 .hb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:72px;position:relative}
 .logo{display:flex;align-items:center;text-decoration:none;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.04em;line-height:1;justify-self:start}
 .logo img{height:40px;width:auto}
@@ -69,7 +70,7 @@ legend{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-siz
 .ib b{animation:bump .4s var(--ease);position:absolute;top:6px;right:4px;background:var(--ink);color:var(--bg);font:700 10px var(--text);min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .mt{display:none}
 @keyframes bump{40%{transform:scale(1.35)}}
-@media(max-width:1080px){.hb{grid-template-columns:1fr auto}.mt{display:grid}.mn{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(4vw,16px) 16px}.mn.open{display:flex}.mn>a,.dd>button{font-size:16px;padding:12px 0}.dd ul{position:static;border:0;padding:0 0 0 12px}}
+@media(max-width:1080px){.hb{grid-template-columns:1fr auto}.mt{display:grid}.mn{display:none;position:absolute;grid-column:1/-1;grid-row:1;left:calc(-1 * max(4vw,16px));right:calc(-1 * max(4vw,16px));top:100%;justify-self:stretch;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(4vw,16px) 16px}.mn.open{display:flex}.mn>a,.dd>button{font-size:16px;padding:12px 0}.dd ul{position:static;border:0;padding:0 0 0 12px}}
 
 /* hero: foto penuh tanpa kotak, teks putih di kiri bawah */
 .hero{position:relative;background:var(--ph)}
