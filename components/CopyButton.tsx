@@ -1,0 +1,11 @@
+'use client'
+import { useState } from 'react'
+
+export function CopyButton({ value, label = 'Salin' }: { value: string; label?: string }) {
+  const [done, setDone] = useState(false)
+  return (
+    <button className="btn sm g" type="button" aria-live="polite" onClick={async () => {
+      try { await navigator.clipboard.writeText(value); setDone(true); setTimeout(() => setDone(false), 2000) } catch { window.prompt('Salin manual:', value) }
+    }}>{done ? 'Tersalin' : label}</button>
+  )
+}
