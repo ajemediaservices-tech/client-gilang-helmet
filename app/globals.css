@@ -1,7 +1,12 @@
 /* Arah desain: katalog modern hitam putih. Plus Jakarta Sans untuk semua teks (judul 700 dengan jarak huruf rapat).
    Garis tipis 1px, sudut 10px pada foto dan kontrol, label produk dibalik hitam-putih. Tanpa warna aksen.
    Motion: konten naik pelan saat masuk layar, hero masuk bertahap, zoom halus pada foto. Semua mati saat reduced-motion. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f3f3f1);--mute:light-dark(#55554f,#a8a8a2);--line:light-dark(#d6d6d2,#2c2c2a);--ph:light-dark(#ededea,#1c1c1b);--display:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;--text:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;--r:10px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{color-scheme:light;--bg:#f2f1eb;--ink:#0d0d0d;--mute:#5a5a54;--line:#d8d6ce;--ph:#e6e4dc;--display:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;--text:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;--r:10px;--ease:cubic-bezier(.2,.7,.2,1)}
+/* Seksi bergantian: .sec-l white dove, .sec-d hitam. Token diganti per seksi, jadi semua komponen di dalamnya ikut terbalik. */
+.sec-l,.sec-d{background:var(--bg);color:var(--ink)}
+.sec-l{--bg:#f2f1eb;--ink:#0d0d0d;--mute:#5a5a54;--line:#d8d6ce;--ph:#e6e4dc;color-scheme:light}
+.sec-d{--bg:#0d0d0d;--ink:#f2f1eb;--mute:#a6a59e;--line:#2e2e2b;--ph:#1c1c1a;color-scheme:dark}
+.sec-d :focus-visible{outline-color:#f2f1eb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -94,7 +99,7 @@ legend{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-siz
 @media(max-width:760px){.sd.img{aspect-ratio:4/5;min-height:0}.sd.def{grid-template-columns:1fr}.sd.def .pic{order:-1;min-height:240px}.sn{bottom:auto;top:16px}}
 
 /* baris kategori tipografi */
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .cats a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px max(2vw,16px);text-decoration:none;border-right:1px solid var(--line);min-height:88px;transition:background .3s var(--ease),color .3s}
 .cats a:last-child{border-right:0}
 .cats a span{font-weight:700;letter-spacing:-.03em;font-size:clamp(18px,1.8vw,24px);line-height:1}
@@ -199,7 +204,7 @@ legend{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-siz
 .abk{background:#000;color:#fff;padding:32px;border-radius:14px}.abk svg{fill:#fff;width:100%;max-height:260px}
 
 /* footer: bidang hitam penuh sebagai penutup halaman */
-.foot{background:#0c0c0c;color:#f3f3f1;margin-top:64px}
+.foot{background:#0d0d0d;color:#f2f1eb}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:40px;padding-block:40px 56px}
 .foot h3{font-size:18px;margin-bottom:16px;color:#fff}
 .foot .note,.foot .fb{color:#a8a8a2}
