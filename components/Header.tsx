@@ -35,7 +35,7 @@ export function Header({ name, logo }: { name: string; logo: string }) {
   }, [])
 
   return (
-    <header className={'top' + (scrolled ? ' scrolled' : '')}>
+    <header className={'top sec-d' + (scrolled ? ' scrolled' : '')}>
       <div className="w hb">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Link className="logo" href="/">{logo ? <img src={logo} alt={name} width={120} height={40} /> : name}</Link>
