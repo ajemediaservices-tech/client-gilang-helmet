@@ -16,9 +16,8 @@ export function BigHelmet({ className = 'big' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 200 150" aria-hidden="true">
       <path d="M36 118C34 70 66 30 110 30c38 0 60 30 60 70v28h-34l-8-22H76v30H44c-5 0-8-4-8-8z" />
-      <path d="M78 100h56l6 18" fill="none" stroke="#000" strokeWidth="5" />
-      <path d="M62 60c12-12 28-19 46-19" fill="none" stroke="#000" strokeWidth="4" opacity=".5" />
-      <path d="M60 128v14M150 128v14" stroke="#fff" strokeWidth="3" />
+      <path d="M78 100h56l6 18" fill="none" stroke="var(--ph)" strokeWidth="5" />
+      <path d="M62 60c12-12 28-19 46-19" fill="none" stroke="var(--ph)" strokeWidth="4" opacity=".6" />
     </svg>
   )
 }

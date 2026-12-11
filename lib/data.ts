@@ -2,7 +2,7 @@ import { cache } from 'react'
 import { createPublicClient } from './supabase/server'
 import type { Banner, Post, Product, Settings } from './types'
 
-const FALLBACK: Settings = { name: 'Nama Toko', company: '', logo_url: '', whatsapp: '', email: '', instagram: '', address: '', banks: [], qris_url: '', about: '' }
+const FALLBACK: Settings = { name: 'Scallop Helmet', company: '', logo_url: '', whatsapp: '', email: '', instagram: '', address: '', banks: [], qris_url: '', about: '' }
 
 /** Semua fungsi mengembalikan { data, error } dan tidak melempar, supaya halaman bisa menampilkan state error sendiri. */
 export const getSettings = cache(async (): Promise<Settings> => {

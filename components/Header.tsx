@@ -38,7 +38,7 @@ export function Header({ name, logo }: { name: string; logo: string }) {
     <header className={'top sec-d' + (scrolled ? ' scrolled' : '')}>
       <div className="w hb">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <Link className="logo" href="/">{logo ? <img src={logo} alt={name} width={120} height={40} /> : name}</Link>
+        <Link className="logo" href="/" aria-label={`${name}, beranda`}><img src={logo || '/logo-scallop-helmet.png'} alt={name} width={61} height={54} /></Link>
         <nav className={'mn' + (menu ? ' open' : '')} id="nav" aria-label="Navigasi utama">
           <div className="dd" ref={ddRef}>
             <button type="button" aria-expanded={dd} aria-controls="ddl" onClick={() => setDd(!dd)}>

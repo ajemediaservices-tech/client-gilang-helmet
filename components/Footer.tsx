@@ -6,8 +6,8 @@ import { SubscribeForm } from './Forms'
 export async function Footer({ s }: { s: Settings }) {
   const { data: posts } = await getPosts(3)
   return (
-    <footer className="foot">
-      <div className="w"><p className="fbrand" aria-hidden="true" data-reveal>{s.name}</p></div>
+    <footer className="foot sec-d">
+      <div className="w"><p className="fbrand" aria-hidden="true" data-reveal>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.logo_url || '/logo-scallop-helmet.png'} alt="" width={150} height={132} />{s.name}</p></div>
       <div className="w fg">
         <div>
           <h3>Toko kami</h3>

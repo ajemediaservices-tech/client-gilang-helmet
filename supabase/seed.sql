@@ -1,5 +1,5 @@
 -- Data contoh. Harga, stok, dan teks adalah contoh: ubah lewat panel admin.
-insert into public.settings (id, name, address, about) values (1, 'Nama Toko',
+insert into public.settings (id, name, address, about) values (1, 'Scallop Helmet',
   'Alamat toko (jalan, nomor, kecamatan), Kota, Provinsi',
   E'Tulis cerita toko di sini lewat Admin, Pengaturan toko: sejak kapan toko berdiri, siapa yang mengelola, dan kenapa memilih produk yang dijual.\n\nParagraf kedua bisa menjelaskan cara toko memilih dan mengecek produk sebelum dikirim.')
 on conflict (id) do nothing;
