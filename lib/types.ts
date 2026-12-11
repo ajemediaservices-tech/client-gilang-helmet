@@ -4,7 +4,11 @@ export type Product = {
   label: '' | 'Sale' | 'Baru'; stock: number; sizes: string[]; description: string; image_url: string
   featured: boolean; published: boolean; created_at: string
 }
-export type Banner = { id: string; title: string; subtitle: string; cta_text: string; cta_link: string; image_url: string; sort: number; active: boolean }
+export type Banner = {
+  id: string; title: string; subtitle: string; cta_text: string; cta_link: string; image_url: string; sort: number; active: boolean
+  // Tampilan di ponsel (kolom dari migrasi 20261211000000_banner_mobile.sql; bisa belum ada di database lama)
+  mobile_fit?: 'cover' | 'contain'; mobile_pos_x?: number; mobile_pos_y?: number; mobile_zoom?: number
+}
 export type Post = {
   id: string; slug: string; title: string; meta_description: string; excerpt: string; body: string
   cover_url: string; published: boolean; published_at: string; updated_at: string

@@ -6,6 +6,7 @@ import { SubmitButton } from '@/components/SubmitButton'
 import { requireAdmin } from '@/lib/auth'
 import type { Banner } from '@/lib/types'
 import { saveBanner } from '../../../actions'
+import { MobileBannerEditor } from './MobileBannerEditor'
 
 export default async function EditBanner({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -34,6 +35,8 @@ export default async function EditBanner({ params }: { params: Promise<{ id: str
         <div className="f"><label htmlFor="bi">Desain gambar banner</label><input id="bi" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
           <p className="hint">Rasio 16:7, disarankan 1600 × 700 piksel, supaya tampil utuh. Di desktop judul tampil di kiri bawah gambar; di ponsel judul pindah ke bawah gambar.</p>
           {b.image_url ? <><Image src={b.image_url} alt="Banner saat ini" width={320} height={140} style={{ objectFit: 'cover', marginTop: 8, display: 'block' }} /><label className="check" style={{ marginTop: 8 }}><input type="checkbox" name="remove_image" /> Hapus gambar saat ini</label></> : null}</div>
+        <MobileBannerEditor fileInputId="bi" imageUrl={b.image_url ?? ''} title={b.title ?? ''}
+          init={{ fit: b.mobile_fit === 'contain' ? 'contain' : 'cover', x: b.mobile_pos_x ?? 50, y: b.mobile_pos_y ?? 50, zoom: Number(b.mobile_zoom ?? 1) }} />
         <label className="check f"><input type="checkbox" name="active" defaultChecked={b.active} /> Aktif di beranda</label>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><SubmitButton pending="Menyimpan...">Simpan banner</SubmitButton><Link className="btn g" href="/admin/banner">Batal</Link></div>
       </ActionForm>

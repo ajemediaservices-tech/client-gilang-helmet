@@ -49,7 +49,8 @@ export function HeroSlider({ banners, products }: { banners: Banner[]; products:
           const on = k === i ? ' on' : ''
           const lab = `${k + 1} dari ${n}`
           if (s.kind === 'img') return (
-            <div className={'sd img' + on} key={s.b.id} role="group" aria-roledescription="slide" aria-label={`${lab}: ${s.b.title}`}>
+            <div className={'sd img fit-' + (s.b.mobile_fit ?? 'cover') + on} key={s.b.id} role="group" aria-roledescription="slide" aria-label={`${lab}: ${s.b.title}`}
+              style={{ ['--mx' as string]: `${s.b.mobile_pos_x ?? 50}%`, ['--my' as string]: `${s.b.mobile_pos_y ?? 50}%`, ['--mz' as string]: String(s.b.mobile_zoom ?? 1) }}>
               {s.b.image_url ? <div className="bimg"><Image src={s.b.image_url} alt={s.b.title} fill sizes="100vw" priority={k === 0} /></div> : null}
               <div className="cap" key={on}>
                 <h2>{s.b.title}</h2>

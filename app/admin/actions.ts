@@ -79,7 +79,14 @@ export async function saveBanner(_: ActionState, fd: FormData): Promise<ActionSt
   const id = s(fd, 'id')
   const link = s(fd, 'cta_link')
   if (link && !link.startsWith('/')) return { error: 'Tujuan tombol harus tautan internal, diawali "/".' }
-  const row: Record<string, unknown> = { title: s(fd, 'title'), subtitle: s(fd, 'subtitle'), cta_text: s(fd, 'cta_text'), cta_link: link, sort: n(fd, 'sort') ?? 0, active: fd.get('active') === 'on' }
+  const clamp = (v: number | null, lo: number, hi: number, d: number) => (v === null || Number.isNaN(v) ? d : Math.min(hi, Math.max(lo, v)))
+  const row: Record<string, unknown> = {
+    title: s(fd, 'title'), subtitle: s(fd, 'subtitle'), cta_text: s(fd, 'cta_text'), cta_link: link, sort: n(fd, 'sort') ?? 0, active: fd.get('active') === 'on',
+    mobile_fit: s(fd, 'mobile_fit') === 'contain' ? 'contain' : 'cover',
+    mobile_pos_x: Math.round(clamp(Number(s(fd, 'mobile_pos_x')), 0, 100, 50)),
+    mobile_pos_y: Math.round(clamp(Number(s(fd, 'mobile_pos_y')), 0, 100, 50)),
+    mobile_zoom: Math.round(clamp(Number(s(fd, 'mobile_zoom')), 1, 3, 1) * 100) / 100,
+  }
   if (!row.title) return { error: 'Judul wajib diisi.' }
   try {
     const img = await upload(sb, fd, 'image', 'banner')
@@ -87,7 +94,7 @@ export async function saveBanner(_: ActionState, fd: FormData): Promise<ActionSt
     else if (fd.get('remove_image') === 'on') row.image_url = ''
   } catch (e) { return { error: msg(e) } }
   const { error } = id ? await sb.from('banners').update(row).eq('id', id) : await sb.from('banners').insert(row)
-  if (error) return { error: error.message }
+  if (error) return { error: /mobile_/.test(error.message) ? 'Kolom pengaturan ponsel belum ada di database. Jalankan migrasi 20261211000000_banner_mobile.sql di Supabase SQL Editor.' : error.message }
   refresh()
   redirect('/admin/banner')
 }
