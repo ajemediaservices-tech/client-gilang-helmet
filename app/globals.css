@@ -83,7 +83,8 @@ legend{font-weight:800;letter-spacing:-.02em;font-size:20px;margin-bottom:14px;p
 .hero{position:relative;overflow:hidden}
 .sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.sl::-webkit-scrollbar{display:none}
 .sd{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:clamp(480px,48vw,640px);display:grid}
-.sd.img{color:var(--cream);background:var(--red-deep);overflow:hidden}
+.sd.img{color:var(--cream);background:var(--red-deep);overflow:hidden;min-height:0;aspect-ratio:16/7;max-height:78vh}
+.sd.img .bimg{position:absolute;inset:0}
 .sd.img img{object-fit:cover}
 .sd.img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,10,6,.72),rgba(60,10,6,.15) 60%,transparent)}
 .sd .cap{position:relative;z-index:1;align-self:end;padding:0 max(4vw,16px) clamp(72px,8vw,104px);padding-left:calc(max(0px,(100vw - 1240px) / 2) + max(4vw,16px));max-width:calc(680px + max(0px,(100vw - 1240px) / 2))}
@@ -118,7 +119,7 @@ legend{font-weight:800;letter-spacing:-.02em;font-size:20px;margin-bottom:14px;p
 .hc .ib{width:40px;height:40px;color:var(--hc);border:1px solid color-mix(in srgb,var(--hc) 45%,transparent)}
 .hc .ib svg{width:16px;height:16px}
 .hc .count{font-size:13px;font-weight:700;color:var(--hc);font-variant-numeric:tabular-nums;min-width:44px}
-@media(max-width:760px){.sd{min-height:0}.sd.img{min-height:520px}.sd.prod{grid-template-columns:1fr}.sd.prod .pic{order:-1;min-height:260px}.sd.prod .tx{padding-bottom:88px}.hc{bottom:20px}}
+@media(max-width:760px){.sd{min-height:0}.sd.prod{grid-template-columns:1fr}.sd.prod .pic{order:-1;min-height:260px}.sd.prod .tx{padding-bottom:88px}.hc{bottom:20px}}
 
 /* marquee jaminan toko */
 .mq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap}
@@ -363,8 +364,15 @@ tbody tr{transition:background .2s}tbody tr:hover{background:color-mix(in srgb,v
   .sd.prod .tx p{font-size:15px;margin:10px 0 16px}
   .sd.prod .tx .price{font-size:18px;margin:10px 0 16px}
   .sd.prod .tx .btn{min-height:40px;padding:0 14px;font-size:13px}
-  .sd.img{min-height:380px}
-  .sd .cap{padding:0 16px 72px}.sd .cap h2{font-size:30px}.sd .cap p{font-size:15px;margin:8px 0 16px}
+  /* banner: gambar tampil utuh sesuai rasionya, judul dan tombol di bawah gambar */
+  .sd.img{aspect-ratio:auto;max-height:none;display:flex;flex-direction:column}
+  .sd.img .bimg{position:relative;inset:auto;aspect-ratio:16/7;flex:none}
+  .sd.img img{object-fit:contain}
+  .sd.img::after{display:none}
+  .sd .cap{padding:16px 16px 64px;align-self:stretch;max-width:none}
+  .hero:not(:has(.hc)) .sd .cap{padding-bottom:20px}
+  .sd .cap h2{font-size:24px}.sd .cap p{font-size:14px;margin:6px 0 12px}
+  .sd .cap .btn{min-height:40px;padding:0 16px;font-size:13px}
   .hc{bottom:16px;gap:10px}.hc .ib{width:34px;height:34px}.bars{max-width:none}
   .mq{padding:10px 0}.mq span{font-size:13px;gap:28px}.mq .tr{gap:28px;padding-right:28px}
 

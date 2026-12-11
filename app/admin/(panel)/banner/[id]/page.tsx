@@ -32,7 +32,7 @@ export default async function EditBanner({ params }: { params: Promise<{ id: str
           <div className="f"><label htmlFor="bo">Urutan</label><input id="bo" name="sort" type="number" defaultValue={b.sort} /></div>
         </div>
         <div className="f"><label htmlFor="bi">Desain gambar banner</label><input id="bi" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
-          <p className="hint">Disarankan 1600 × 700 piksel. Judul tampil di kotak hitam kiri bawah, jadi sisakan ruang kosong di sana.</p>
+          <p className="hint">Rasio 16:7, disarankan 1600 × 700 piksel, supaya tampil utuh. Di desktop judul tampil di kiri bawah gambar; di ponsel judul pindah ke bawah gambar.</p>
           {b.image_url ? <><Image src={b.image_url} alt="Banner saat ini" width={320} height={140} style={{ objectFit: 'cover', marginTop: 8, display: 'block' }} /><label className="check" style={{ marginTop: 8 }}><input type="checkbox" name="remove_image" /> Hapus gambar saat ini</label></> : null}</div>
         <label className="check f"><input type="checkbox" name="active" defaultChecked={b.active} /> Aktif di beranda</label>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><SubmitButton pending="Menyimpan...">Simpan banner</SubmitButton><Link className="btn g" href="/admin/banner">Batal</Link></div>
