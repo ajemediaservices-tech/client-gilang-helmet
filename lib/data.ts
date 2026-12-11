@@ -44,7 +44,7 @@ export async function getBanners() {
   }
 }
 
-export async function getPosts(limit?: number) {
+export const getPosts = cache(async (limit?: number) => {
   try {
     let q = createPublicClient().from('posts').select('id,slug,title,meta_description,excerpt,cover_url,published,published_at,updated_at').order('published_at', { ascending: false })
     if (limit) q = q.limit(limit)
@@ -53,7 +53,7 @@ export async function getPosts(limit?: number) {
   } catch (e) {
     return { data: [] as Omit<Post, 'body'>[], error: String(e) }
   }
-}
+})
 
 export const getPost = cache(async (slug: string) => {
   try {

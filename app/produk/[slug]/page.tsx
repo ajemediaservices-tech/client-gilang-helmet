@@ -7,9 +7,20 @@ import { Badge, ProductImage } from '@/components/ProductImage'
 import { getProduct, getSettings } from '@/lib/data'
 import { createPublicClient } from '@/lib/supabase/server'
 import { rp, siteUrl } from '@/lib/format'
-import { CATEGORIES, type Product } from '@/lib/types'
+import { CATEGORIES, SHOP_CATEGORIES, type Product } from '@/lib/types'
 
 export const revalidate = 60
+
+// Halaman detail dibuat saat build untuk data yang sudah ada, lalu di-cache. Slug baru dibuat saat pertama dibuka.
+export const dynamicParams = true
+export async function generateStaticParams() {
+  try {
+    const { data } = await createPublicClient().from('products').select('slug').in('category', SHOP_CATEGORIES).limit(1000)
+    return (data ?? []).map((x) => ({ slug: x.slug as string }))
+  } catch {
+    return []
+  }
+}
 type Params = Promise<{ slug: string }>
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

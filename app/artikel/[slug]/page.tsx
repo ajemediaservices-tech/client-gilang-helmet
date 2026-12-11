@@ -6,9 +6,21 @@ import { Markdown } from '@/components/Markdown'
 import { ProductGrid } from '@/components/ProductCard'
 import { PageHead } from '@/components/PageHead'
 import { getPost, getProducts, getSettings } from '@/lib/data'
+import { createPublicClient } from '@/lib/supabase/server'
 import { fdate, readingMinutes, siteUrl } from '@/lib/format'
 
 export const revalidate = 60
+
+// Halaman detail dibuat saat build untuk data yang sudah ada, lalu di-cache. Slug baru dibuat saat pertama dibuka.
+export const dynamicParams = true
+export async function generateStaticParams() {
+  try {
+    const { data } = await createPublicClient().from('posts').select('slug').limit(1000)
+    return (data ?? []).map((x) => ({ slug: x.slug as string }))
+  } catch {
+    return []
+  }
+}
 type Params = Promise<{ slug: string }>
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

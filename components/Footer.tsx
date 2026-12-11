@@ -1,11 +1,9 @@
 import Link from 'next/link'
-import { getPosts } from '@/lib/data'
 import { waLink } from '@/lib/format'
-import type { Settings } from '@/lib/types'
+import type { Post, Settings } from '@/lib/types'
 import { SubscribeForm } from './Forms'
 
-export async function Footer({ s }: { s: Settings }) {
-  const { data: posts } = await getPosts(3)
+export function Footer({ s, posts }: { s: Settings; posts: Pick<Post, 'id' | 'slug' | 'title'>[] }) {
   const wa = s.whatsapp ? waLink(s.whatsapp, `Halo ${s.name}, saya ingin bertanya.`) : ''
   return (
     <footer className="foot sec-d">

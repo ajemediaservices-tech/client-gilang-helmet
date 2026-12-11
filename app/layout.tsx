@@ -5,11 +5,12 @@ import { CartProvider } from '@/components/Cart'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { ScrollTop } from '@/components/ScrollTop'
-import { getSettings } from '@/lib/data'
+import { getPosts, getSettings } from '@/lib/data'
 import { siteUrl } from '@/lib/format'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSettings()
+  // Artikel footer ikut diminta di sini supaya berjalan bersamaan dengan data toko (hasilnya di-cache untuk layout)
+  const [s] = await Promise.all([getSettings(), getPosts(3)])
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: `${s.name} | Helm dan perlengkapan berkendara`, template: `%s | ${s.name}` },
@@ -20,7 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const s = await getSettings()
+  // Data toko dan artikel footer diambil bersamaan, bukan berurutan
+  const [s, posts] = await Promise.all([getSettings(), getPosts(3)])
   return (
     <html lang="id">
       <body>
@@ -28,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CartProvider>
           <Header name={s.name} logo={s.logo_url} />
           <main id="main" tabIndex={-1}>{children}</main>
-          <Footer s={s} />
+          <Footer s={s} posts={posts.data} />
           <ScrollTop />
         </CartProvider>
       </body>
