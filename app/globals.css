@@ -309,7 +309,7 @@ a.ki:hover{border-color:var(--ink);transform:translateX(4px)}
 .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:22px;font-size:13px;color:var(--mute)}
 .pay{display:flex;gap:8px;flex-wrap:wrap}.pay span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;color:var(--ink)}
 @media(max-width:900px){.ft{grid-template-columns:1fr}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.fg{grid-template-columns:1fr}.ft .brand{flex-direction:column;align-items:flex-start}}
+
 
 /* tombol kembali ke atas, kiri bawah */
 .totop{position:fixed;left:16px;bottom:16px;z-index:45;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:var(--cream);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(60,10,6,.7);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .35s var(--ease)}
@@ -338,6 +338,130 @@ tbody tr{transition:background .2s}tbody tr:hover{background:color-mix(in srgb,v
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.acts{justify-content:flex-start}}
 .serp{border-radius:var(--r-sm);border:1px solid var(--line);padding:12px;margin-top:6px;background:var(--bg)}
 .auth{max-width:440px;margin:0 auto}
+
+/* ===== ponsel: tampilan rapat (gambar, jarak, dan ukuran teks diperkecil) ===== */
+@media(max-width:700px){
+  body{font-size:15px;line-height:1.55}
+  h1{font-size:30px}h2{font-size:24px}h3{font-size:17px}
+  .band{padding-block:36px}
+  .st{margin-bottom:18px;gap:10px}.st p{font-size:14px;margin-top:6px}
+  .eyebrow{font-size:12px;margin-bottom:6px}
+  .btn{min-height:44px;padding:0 18px;font-size:14px}
+  .box,.sum,.co>div>fieldset,.op,.panel{padding:16px;border-radius:12px}
+  .empty{padding:28px 16px}
+
+  /* header */
+  .hb{min-height:60px;gap:8px}.logo img{height:42px}
+  .ib{width:40px;height:40px}
+
+  /* hero */
+  .sd.prod .pic{min-height:190px;max-height:220px}
+  .sd.prod .pic>svg{width:46%;max-height:150px}
+  .sd.prod .pic::before{width:150px}
+  .sd.prod .tx{padding:20px 16px 72px}
+  .sd.prod .tx h2{font-size:28px}
+  .sd.prod .tx p{font-size:15px;margin:10px 0 16px}
+  .sd.prod .tx .price{font-size:18px;margin:10px 0 16px}
+  .sd.prod .tx .btn{min-height:40px;padding:0 14px;font-size:13px}
+  .sd.img{min-height:380px}
+  .sd .cap{padding:0 16px 72px}.sd .cap h2{font-size:30px}.sd .cap p{font-size:15px;margin:8px 0 16px}
+  .hc{bottom:16px;gap:10px}.hc .ib{width:34px;height:34px}.bars{max-width:none}
+  .mq{padding:10px 0}.mq span{font-size:13px;gap:28px}.mq .tr{gap:28px;padding-right:28px}
+
+  /* kartu produk */
+  .grid{gap:20px 10px}
+  .card .m{aspect-ratio:1/1;border-radius:12px}
+  .card .info{margin-top:8px}
+  .card h3{font-size:13px;line-height:1.3}
+  .pr{font-size:14px;margin-top:2px}.pr s{font-size:11px}
+  .card .sizes{display:none}
+  .bd{left:8px;top:8px;font-size:11px;padding:3px 9px}
+  .ph span{display:none}
+  .ph svg{width:52%}
+  .rail{grid-auto-columns:44%;gap:10px;padding:4px 0 8px}
+  .rnav{display:none}
+
+  /* katalog: filter jadi satu baris geser */
+  .fl{margin:16px 0 20px;gap:10px}
+  .fl>div:first-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .fl>div:first-child::-webkit-scrollbar{display:none}
+  .fl>div:first-child>*{flex:none}
+  .fl>div:last-child{justify-content:space-between}
+  .fl .srch{max-width:none}
+  .chip{min-height:36px;padding:0 14px;font-size:13px}
+  .fl select{padding:7px 12px;font-size:13px}
+
+  /* kepala halaman dalam */
+  .ph-head{padding-block:24px 22px}
+  .ph-head h1{font-size:32px}
+  .ph-head p.lead{font-size:14px;margin-top:8px}
+  .ph-head::after{display:none}
+  .crumb{font-size:12px;margin-bottom:8px}
+
+  /* detail produk */
+  .dt{gap:18px}
+  .dt .m{aspect-ratio:1/1;border-radius:14px;max-height:340px;margin-inline:auto;width:100%}
+  .dt .side h1{font-size:26px!important}
+  .sz label{min-width:48px;height:40px;padding:0 12px}
+
+  /* FAQ */
+  .faq .head{margin-bottom:20px}.faq .head p{font-size:14px}
+  .faq details{margin-bottom:8px;border-radius:12px}
+  .faq summary{padding:13px 14px;font-size:15px;gap:10px}
+  .faq summary::after{width:26px;height:26px;font-size:17px}
+  .faq .a{padding:0 14px 14px;font-size:14px}
+  .faq .more{margin-top:18px}
+
+  /* artikel: kartu mendatar, gambar kecil di kiri */
+  .pl{gap:10px}
+  .ac,.ac.big{display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:12px}
+  .ac .cv,.ac.big .cv{aspect-ratio:auto;min-height:100%}
+  .ac .cv svg{width:56%}
+  .ac .bd2,.ac.big .bd2{padding:12px 14px}
+  .ac h3,.ac.big h3{font-size:15px;margin:2px 0 4px}
+  .ac p{display:none}
+  .ac .note{font-size:11px}
+  .ac .link{font-size:13px}
+  .ac:hover{transform:none}
+
+  /* keranjang, checkout, pembayaran */
+  .ct{padding:14px 0;gap:10px}.ci{gap:12px}.ci .th{width:64px}
+  .co{gap:16px}.sum{position:static}
+  .two{gap:16px}
+  .bk .d{font-size:20px}
+  .steps li{grid-template-columns:36px 1fr;padding:10px 0;font-size:14px}
+  .steps li::before{width:26px;height:26px;font-size:12px}
+
+  /* syarat dan ketentuan: daftar isi satu baris geser */
+  .withtoc{gap:14px}
+  .toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:0 16px 4px}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex:none;font-size:13px}
+  .sk{padding:16px;margin-bottom:10px}.sk h2{font-size:18px}.sk p{font-size:14px}
+
+  /* kontak & tentang */
+  .hk{gap:16px}.ki{padding:12px 14px}.ki i{width:34px;height:34px}.ki b{font-size:15px}
+  .abk{padding:20px}.abk img{width:120px}
+
+  /* footer rapat */
+  .ft{padding-block:28px 20px;gap:18px}
+  .ft .brand{flex-direction:row;align-items:center;gap:14px}
+  .ft .brand img{width:60px}
+  .ft .brand b{font-size:19px}.ft .brand p{font-size:13px}
+  .nl{padding:14px}.nl label{font-size:14px}
+  .fo input{padding:10px 14px}.fo button{min-height:44px;padding:0 16px}
+  .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-block:24px}
+  .fg>div:nth-child(3){display:none}
+  .foot h3{font-size:12px;margin-bottom:6px}
+  .foot li a,.foot li span{font-size:14px;padding:3px 0}
+  .fb{padding-block:16px;font-size:12px;gap:10px}
+
+  /* admin */
+  .adm{gap:14px}
+  .at{padding:4px;gap:2px}.at a{min-height:40px;font-size:14px}
+
+  .totop{left:12px;bottom:12px;width:40px;height:40px}.totop .ring{width:46px;height:46px}
+}
 
 /* muncul saat masuk layar, digerakkan scroll lewat CSS (tanpa JS) */
 @keyframes reveal{from{opacity:0;transform:translateY(32px)}}
