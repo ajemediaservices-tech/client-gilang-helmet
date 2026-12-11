@@ -15,7 +15,7 @@ export default async function AdminPosts() {
           <thead><tr><th>Judul</th><th>Slug</th><th>Tanggal terbit</th><th>Status</th><th><span className="sr">Aksi</span></th></tr></thead>
           <tbody>{data.map((p) => (
             <tr key={p.id}>
-              <td data-l="Judul"><Link href={`/blog/${p.slug}`}>{p.title}</Link></td><td data-l="Slug">{p.slug}</td><td data-l="Tanggal">{fdate(p.published_at)}</td><td data-l="Status">{p.published ? 'Terbit' : 'Draf'}</td>
+              <td data-l="Judul"><Link href={`/artikel/${p.slug}`}>{p.title}</Link></td><td data-l="Slug">{p.slug}</td><td data-l="Tanggal">{fdate(p.published_at)}</td><td data-l="Status">{p.published ? 'Terbit' : 'Draf'}</td>
               <td><div className="acts"><Link className="btn sm g" href={`/admin/artikel/${p.id}`}>Ubah</Link><DeleteForm action={deletePost} value={p.id} what={`artikel ${p.title}`} /></div></td>
             </tr>
           ))}</tbody>

@@ -4,6 +4,7 @@ import './globals.css'
 import { CartProvider } from '@/components/Cart'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { ScrollTop } from '@/components/ScrollTop'
 import { getSettings } from '@/lib/data'
 import { siteUrl } from '@/lib/format'
 
@@ -28,6 +29,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Header name={s.name} logo={s.logo_url} />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer s={s} />
+          <ScrollTop />
         </CartProvider>
       </body>
     </html>

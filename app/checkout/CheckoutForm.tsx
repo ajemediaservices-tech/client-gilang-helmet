@@ -22,7 +22,7 @@ export function CheckoutForm() {
 
   if (!ready) return <p className="note">Memuat keranjang...</p>
   if (placed) return <p className="note">Pesanan dibuat. Membuka halaman pembayaran...</p>
-  if (!lines.length) return <div className="empty"><h3>Belum ada produk untuk dibayar</h3><p>Keranjang kosong. Tambahkan produk terlebih dahulu.</p><Link className="btn" href="/produk">Lihat katalog</Link></div>
+  if (!lines.length) return <div className="empty"><h3>Belum ada produk untuk dibayar</h3><p>Keranjang kosong. Tambahkan helm terlebih dahulu.</p><Link className="btn" href="/produk">Lihat katalog helm</Link></div>
   const items = JSON.stringify(lines.map((l) => ({ product_id: l.productId, size: l.size, qty: l.qty })))
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, req = true) => (
     <div className="f"><label htmlFor={name}>{label}{req ? '' : ' (opsional)'}</label><input id={name} name={name} required={req} {...props} /></div>

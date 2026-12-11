@@ -1,14 +1,9 @@
 'use client'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { CATEGORIES } from '@/lib/types'
 
-const SELECTS: [string, string, [string, string][]][] = [
-  ['stok', 'Ketersediaan', [['', 'Semua'], ['ada', 'Tersedia'], ['habis', 'Habis']]],
-  ['harga', 'Harga', [['', 'Semua'], ['a', 'di bawah Rp250.000'], ['b', 'Rp250.000 sampai Rp500.000'], ['c', 'di atas Rp500.000']]],
-  ['kategori', 'Kategori', [['', 'Semua'], ...Object.entries(CATEGORIES)]],
-]
+const STOCK: [string, string][] = [['', 'Semua'], ['ada', 'Tersedia'], ['habis', 'Habis']]
 
-export function FilterBar({ count }: { count: number }) {
+export function FilterBar({ count, q }: { count: number; q: string }) {
   const sp = useSearchParams(), router = useRouter(), path = usePathname()
   const set = (k: string, v: string) => {
     const u = new URLSearchParams(sp.toString())
@@ -16,18 +11,27 @@ export function FilterBar({ count }: { count: number }) {
     u.delete('hal')
     router.push(`${path}?${u}`, { scroll: false })
   }
-  const sel = (k: string, label: string, opts: [string, string][]) => (
-    <div key={k}>
-      <label htmlFor={'f' + k} className="sr">{label}</label>
-      <select id={'f' + k} value={sp.get(k) ?? ''} onChange={(e) => set(k, e.target.value)}>
-        {opts.map(([v, t]) => <option key={v} value={v}>{label}: {t}</option>)}
-      </select>
-    </div>
-  )
   return (
     <div className="fl">
-      <div>{SELECTS.map(([k, l, o]) => sel(k, l, o))}</div>
-      <div>{sel('urut', 'Urutkan', [['', 'Unggulan'], ['murah', 'Harga terendah'], ['mahal', 'Harga tertinggi'], ['nama', 'Nama A sampai Z']])}<span className="note" style={{ paddingLeft: 10 }}>{count} produk</span></div>
+      <div role="group" aria-label="Ketersediaan">
+        {STOCK.map(([v, t]) => <button key={v} type="button" className="chip" aria-pressed={(sp.get('stok') ?? '') === v} onClick={() => set('stok', v)}>{t}</button>)}
+        <label htmlFor="fharga" className="sr">Harga</label>
+        <select id="fharga" value={sp.get('harga') ?? ''} onChange={(e) => set('harga', e.target.value)}>
+          <option value="">Semua harga</option><option value="a">Di bawah Rp500.000</option><option value="b">Rp500.000 sampai Rp1.000.000</option><option value="c">Di atas Rp1.000.000</option>
+        </select>
+        <label htmlFor="furut" className="sr">Urutkan</label>
+        <select id="furut" value={sp.get('urut') ?? ''} onChange={(e) => set('urut', e.target.value)}>
+          <option value="">Unggulan</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="nama">Nama A sampai Z</option>
+        </select>
+      </div>
+      <div>
+        <form className="srch" role="search" onSubmit={(e) => { e.preventDefault(); set('q', String(new FormData(e.currentTarget).get('q') ?? '').trim()) }}>
+          <label htmlFor="fq" className="sr">Cari helm</label>
+          <input id="fq" name="q" type="search" placeholder="Cari helm" defaultValue={q} />
+          <button type="submit" aria-label="Cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
+        </form>
+        <span className="note" aria-live="polite">{count} helm</span>
+      </div>
     </div>
   )
 }

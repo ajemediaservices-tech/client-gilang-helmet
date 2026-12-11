@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { CopyButton } from '@/components/CopyButton'
 import { ProofForm, StatusForm } from '@/components/Forms'
 import { getSettings } from '@/lib/data'
+import { PageHead } from '@/components/PageHead'
 import { createPublicClient } from '@/lib/supabase/server'
 import { rp, waLink } from '@/lib/format'
 import type { PublicOrder, Settings } from '@/lib/types'
@@ -28,8 +29,9 @@ export default async function Payment({ searchParams }: { searchParams: SP }) {
   }
   const wa = order ? waLink(s.whatsapp, `Halo ${s.name}, saya ingin konfirmasi pembayaran pesanan ${order.code} atas nama ${order.customer_name}. Total produk ${rp(order.subtotal)}.`) : ''
   return (
-    <section className="w band">
-      <h1>Pembayaran</h1>
+    <>
+    <PageHead title="Pembayaran" lead="Rekening toko, QRIS, langkah pembayaran, dan cek status pesanan." crumbs={[['Pembayaran']]} />
+    <section className="band sec-l" style={{ paddingTop: 32 }}><div className="w">
       {sp.pesanan && !order ? <p className="alert" role="alert">Pesanan tidak ditemukan. Pastikan Anda membuka tautan lengkap dari halaman checkout, atau cek status di bawah.</p> : null}
       {order ? (
         <div className="op">
@@ -55,11 +57,11 @@ export default async function Payment({ searchParams }: { searchParams: SP }) {
             </div>
           </div>
         </div>
-      ) : !sp.pesanan ? <p className="note" style={{ marginTop: 10 }}>Halaman ini menampilkan detail tagihan setelah checkout. Lihat cara bayar di bawah, atau cek status pesanan Anda.</p> : null}
+      ) : null}
 
-      <div className="two" style={{ marginTop: 28 }}>
-        <div>
-          <h2 style={{ marginBottom: 14 }}>Cara bayar</h2>
+      <div className="two">
+        <div className="box" data-reveal>
+          <h2 style={{ marginBottom: 14, fontSize: 26 }}>Cara bayar</h2>
           <ol className="steps">
             <li>Selesaikan checkout dan simpan nomor pesanan.</li>
             <li>Tunggu konfirmasi ongkos kirim dari admin lewat WhatsApp.</li>
@@ -68,14 +70,17 @@ export default async function Payment({ searchParams }: { searchParams: SP }) {
             <li>Pesanan dikemas dan dikirim setelah pembayaran terverifikasi.</li>
           </ol>
         </div>
-        <div>
-          <h2 style={{ marginBottom: 14 }}>Rekening toko</h2>
-          <Banks s={s} />
-          <h3 style={{ margin: '24px 0 10px' }}>QRIS</h3>
-          <Qris s={s} />
-          <StatusForm />
+        <div style={{ display: 'grid', gap: 28 }}>
+          <div className="box" data-reveal>
+            <h2 style={{ marginBottom: 6, fontSize: 26 }}>Rekening toko</h2>
+            <Banks s={s} />
+            <h3 style={{ margin: '24px 0 10px' }}>QRIS</h3>
+            <Qris s={s} />
+          </div>
+          <div className="box" data-reveal style={{ marginTop: 0 }}><StatusForm /></div>
         </div>
       </div>
-    </section>
+    </div></section>
+    </>
   )
 }

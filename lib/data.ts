@@ -1,6 +1,6 @@
 import { cache } from 'react'
 import { createPublicClient } from './supabase/server'
-import type { Banner, Post, Product, Settings } from './types'
+import { SHOP_CATEGORIES, type Banner, type Post, type Product, type Settings } from './types'
 
 const FALLBACK: Settings = { name: 'Scallop Helmet', company: '', logo_url: '', whatsapp: '', email: '', instagram: '', address: '', banks: [], qris_url: '', about: '' }
 
@@ -16,7 +16,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
 
 export async function getProducts(opts: { featuredFirst?: boolean; limit?: number } = {}) {
   try {
-    let q = createPublicClient().from('products').select('*')
+    let q = createPublicClient().from('products').select('*').in('category', SHOP_CATEGORIES)
     q = opts.featuredFirst ? q.order('featured', { ascending: false }).order('created_at', { ascending: false }) : q.order('created_at', { ascending: false })
     if (opts.limit) q = q.limit(opts.limit)
     const { data, error } = await q
@@ -28,7 +28,7 @@ export async function getProducts(opts: { featuredFirst?: boolean; limit?: numbe
 
 export const getProduct = cache(async (slug: string) => {
   try {
-    const { data, error } = await createPublicClient().from('products').select('*').eq('slug', slug).maybeSingle()
+    const { data, error } = await createPublicClient().from('products').select('*').eq('slug', slug).in('category', SHOP_CATEGORIES).maybeSingle()
     return { data: data as Product | null, error: error?.message ?? null }
   } catch (e) {
     return { data: null, error: String(e) }

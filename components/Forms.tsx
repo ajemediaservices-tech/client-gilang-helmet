@@ -6,11 +6,11 @@ import { SubmitButton } from './SubmitButton'
 
 export function SubscribeForm() {
   return (
-    <ActionForm action={subscribe} resetOnSuccess style={{ marginTop: 14 }}>
+    <ActionForm action={subscribe} resetOnSuccess>
+      <label htmlFor="sube">Kabar artikel dan helm baru lewat email</label>
       <div className="fo">
-        <label htmlFor="sube" className="sr">Email untuk kabar artikel baru</label>
-        <input id="sube" name="email" type="email" required placeholder="Email untuk kabar artikel baru" autoComplete="email" />
-        <SubmitButton className="" aria-label="Daftar" pending="...">&#8594;</SubmitButton>
+        <input id="sube" name="email" type="email" required placeholder="nama@email.com" autoComplete="email" />
+        <SubmitButton className="" pending="...">Daftar</SubmitButton>
       </div>
     </ActionForm>
   )
@@ -18,8 +18,8 @@ export function SubscribeForm() {
 
 export function StatusForm() {
   return (
-    <ActionForm action={checkStatus} style={{ marginTop: 28 }}>
-      <h3 style={{ marginBottom: 12 }}>Cek status pesanan</h3>
+    <ActionForm action={checkStatus}>
+      <h2 style={{ marginBottom: 14, fontSize: 26 }}>Cek status pesanan</h2>
       <div className="g2">
         <div className="f"><label htmlFor="sc">Nomor pesanan</label><input id="sc" name="code" required placeholder="INV20261210-AB12CD" /></div>
         <div className="f"><label htmlFor="sw">Nomor WhatsApp pemesan</label><input id="sw" name="whatsapp" type="tel" required inputMode="tel" /></div>

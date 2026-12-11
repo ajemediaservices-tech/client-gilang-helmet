@@ -6,13 +6,13 @@ import { rp } from '@/lib/format'
 
 export function CartView() {
   const { lines, ready, subtotal, note, setNote, setQty, remove } = useCart()
-  if (!ready) return <><h1>Keranjang Anda</h1><p className="note" style={{ marginTop: 20 }}>Memuat keranjang...</p></>
+  if (!ready) return <p className="note">Memuat keranjang...</p>
   if (!lines.length) return (
-    <><h1>Keranjang Anda</h1><div className="empty" style={{ marginTop: 28 }}><h3>Keranjang masih kosong</h3><p>Pilih produk dari katalog, lalu kembali ke sini untuk checkout.</p><Link className="btn" href="/produk">Lihat katalog</Link></div></>
+    <div className="empty"><h3>Keranjang masih kosong</h3><p>Pilih helm dari katalog, lalu kembali ke sini untuk checkout.</p><Link className="btn" href="/produk">Lihat katalog helm</Link></div>
   )
   return (
     <>
-      <div className="sh"><h1>Keranjang Anda</h1><Link href="/produk">Lanjut belanja</Link></div>
+      <div className="sh"><span className="note">{lines.length} jenis helm</span><Link className="link" href="/produk"><span aria-hidden="true">&#8592;</span> Lanjut belanja</Link></div>
       <div className="ct hd"><span>Produk</span><span>Jumlah</span><span className="tot">Total</span></div>
       {lines.map((l, i) => (
         <div className="ct" key={l.productId + l.size}>
@@ -38,7 +38,7 @@ export function CartView() {
         <div className="r">
           <p style={{ fontSize: 18 }}><span className="note">Estimasi total</span> <b style={{ whiteSpace: 'nowrap' }}>{rp(subtotal)} IDR</b></p>
           <p className="note">Ongkos kirim dihitung admin dan dikabarkan lewat WhatsApp.</p>
-          <Link className="btn" href="/checkout" style={{ minWidth: 'min(320px,100%)' }}>Checkout</Link>
+          <Link className="btn" href="/checkout" style={{ minWidth: 'min(320px,100%)' }}>Checkout <span className="arr" aria-hidden="true">&#8594;</span></Link>
         </div>
       </div>
     </>

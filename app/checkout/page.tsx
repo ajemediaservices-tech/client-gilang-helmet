@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import { CheckoutForm } from './CheckoutForm'
+import { PageHead } from '@/components/PageHead'
 
 export const metadata: Metadata = { title: 'Checkout', robots: { index: false } }
 
 export default function CheckoutPage() {
   return (
-    <section className="w band">
-      <p className="crumb">Keranjang / Checkout / Pembayaran</p>
-      <h1 style={{ marginBottom: 28 }}>Checkout</h1>
-      <CheckoutForm />
-    </section>
+    <>
+      <PageHead title="Checkout" lead="Isi data pengiriman dan pilih cara bayar. Ongkos kirim dikonfirmasi admin lewat WhatsApp." crumbs={[['Keranjang', '/keranjang'], ['Checkout']]} />
+      <section className="band sec-l" style={{ paddingTop: 32 }}><div className="w"><CheckoutForm /></div></section>
+    </>
   )
 }

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { ActionForm } from '@/components/ActionForm'
 import { SubmitButton } from '@/components/SubmitButton'
 import { requireAdmin } from '@/lib/auth'
-import { CATEGORIES, type Banner } from '@/lib/types'
+import type { Banner } from '@/lib/types'
 import { saveBanner } from '../../../actions'
 
 export default async function EditBanner({ params }: { params: Promise<{ id: string }> }) {
@@ -17,7 +17,7 @@ export default async function EditBanner({ params }: { params: Promise<{ id: str
     b = data as Banner
   }
   const { data: prods } = await sb.from('products').select('slug,name').order('name')
-  const links: [string, string][] = [['/produk', 'Semua produk'], ...Object.entries(CATEGORIES).map(([k, v]) => [`/produk?kategori=${k}`, `Kategori: ${v}`] as [string, string]), ['/blog', 'Blog'], ...(prods ?? []).map((p) => [`/produk/${p.slug}`, `Produk: ${p.name}`] as [string, string])]
+  const links: [string, string][] = [['/produk', 'Katalog helm'], ['/artikel', 'Artikel'], ...(prods ?? []).map((p) => [`/produk/${p.slug}`, `Produk: ${p.name}`] as [string, string])]
   return (
     <>
       <p className="crumb"><Link href="/admin/banner">Banner marketing</Link> / {id === 'baru' ? 'Tambah' : 'Ubah'}</p>

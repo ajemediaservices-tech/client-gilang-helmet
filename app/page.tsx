@@ -1,62 +1,73 @@
 import Link from 'next/link'
+import { ArticleCard } from '@/components/ArticleCard'
 import { HeroSlider } from '@/components/HeroSlider'
-import { ProductGrid } from '@/components/ProductCard'
+import { ProductCard } from '@/components/ProductCard'
+import { ProductRail } from '@/components/ProductRail'
 import { getBanners, getPosts, getProducts } from '@/lib/data'
-import { fdate } from '@/lib/format'
-import { CATEGORIES } from '@/lib/types'
 
 export const revalidate = 60
 
 // Draf jawaban: sesuaikan dengan kebijakan toko sebelum dibuka.
-const FAQ: [string, React.ReactNode][] = [
-  ['Bagaimana cara memilih ukuran helm yang pas?', <>Ukur lingkar kepala sekitar satu jari di atas alis memakai meteran jahit, lalu cocokkan dengan ukuran di halaman produk. Panduan lengkapnya ada di artikel <Link href="/blog/cara-mengukur-kepala-untuk-ukuran-helm">cara mengukur kepala</Link>.</>],
-  ['Apakah helm yang dijual sudah berlabel SNI?', 'Status SNI dan nomornya dicantumkan di deskripsi tiap produk helm. Jika belum tertulis, tanyakan ke admin sebelum memesan.'],
-  ['Metode pembayaran apa yang tersedia?', <>Transfer bank dan QRIS. Nomor rekening dan kode QRIS tampil di halaman <Link href="/pembayaran">Pembayaran</Link> setelah pesanan dibuat.</>],
-  ['Berapa ongkos kirimnya?', 'Ongkos kirim dihitung admin sesuai alamat dan kurir yang dipilih, lalu dikabarkan lewat WhatsApp sebelum Anda membayar.'],
-  ['Bagaimana helm dikemas saat dikirim?', 'Helm dikemas dalam kardus dengan pelindung tambahan agar cangkang dan visor tidak tergores selama pengiriman.'],
-  ['Bisakah tukar ukuran jika tidak pas?', <>Bisa, selama produk belum dipakai di jalan, label masih terpasang, dan pengajuan dilakukan dalam batas waktu di <Link href="/syarat-ketentuan">Syarat dan ketentuan</Link>.</>],
+const FAQ: [string, React.ReactNode, string][] = [
+  ['Bagaimana cara memilih ukuran helm yang pas?', <>Ukur lingkar kepala sekitar satu jari di atas alis memakai meteran jahit, lalu cocokkan dengan ukuran di halaman produk. Panduan lengkapnya ada di artikel <Link href="/artikel/cara-mengukur-kepala-untuk-ukuran-helm">cara mengukur kepala</Link>.</>, 'Ukur lingkar kepala sekitar satu jari di atas alis memakai meteran jahit, lalu cocokkan dengan ukuran di halaman produk.'],
+  ['Apakah helm yang dijual sudah berlabel SNI?', 'Status SNI dan nomornya dicantumkan di deskripsi tiap helm. Jika belum tertulis, tanyakan ke admin sebelum memesan.', 'Status SNI dan nomornya dicantumkan di deskripsi tiap helm.'],
+  ['Metode pembayaran apa yang tersedia?', <>Transfer bank dan QRIS. Nomor rekening dan kode QRIS tampil di halaman <Link href="/pembayaran">Pembayaran</Link> setelah pesanan dibuat.</>, 'Transfer bank dan QRIS.'],
+  ['Berapa ongkos kirimnya?', 'Ongkos kirim dihitung admin sesuai alamat dan kurir yang dipilih, lalu dikabarkan lewat WhatsApp sebelum Anda membayar.', 'Ongkos kirim dihitung admin sesuai alamat dan kurir, lalu dikabarkan lewat WhatsApp.'],
+  ['Bisakah tukar ukuran jika tidak pas?', <>Bisa, selama helm belum dipakai di jalan, label masih terpasang, dan pengajuan dilakukan dalam batas waktu di <Link href="/syarat-ketentuan">Syarat dan ketentuan</Link>.</>, 'Bisa, selama helm belum dipakai dan label masih terpasang.'],
 ]
 
+// Hal yang memang berlaku di toko ini (lihat FAQ dan Syarat dan ketentuan).
+const PROMISES = ['Bayar lewat transfer bank atau QRIS', 'Ongkir dikonfirmasi admin sebelum bayar', 'Pesanan dikabarkan lewat WhatsApp', 'Helm dikemas kardus dengan pelindung', 'Bisa tukar ukuran sesuai ketentuan']
+
 export default async function Home() {
-  const [banners, products, posts] = await Promise.all([getBanners(), getProducts({ featuredFirst: true, limit: 8 }), getPosts(3)])
+  const [banners, products, posts] = await Promise.all([getBanners(), getProducts({ featuredFirst: true, limit: 12 }), getPosts(3)])
   const month = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })
-  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.filter(([, a]) => typeof a === 'string').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+  const heroProducts = products.data.filter((p) => p.stock > 0).slice(0, 3)
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, , plain]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain } })) }
+  const line = PROMISES.map((t) => <span key={t}>{t}</span>)
   return (
     <>
-      <HeroSlider banners={banners} />
-      <nav className="cats sec-d" aria-label="Kategori produk">
-        {Object.entries(CATEGORIES).map(([k, v]) => <Link key={k} href={`/produk?kategori=${k}`}><span>{v}</span><small>Lihat</small></Link>)}
-      </nav>
-      <section className="band sec-l" aria-labelledby="st"><div className="w">
-        <div className="st" data-reveal>
-          <h1 id="st" className="d" style={{ fontSize: 'clamp(26px,3vw,36px)' }}>Seri terbaru, {month}</h1>
-          <form className="srch" action="/produk" role="search">
-            <label htmlFor="hq" className="sr">Cari produk</label>
-            <input id="hq" name="q" type="search" placeholder="Cari produk" />
-            <button type="submit" aria-label="Cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
-          </form>
+      <HeroSlider banners={banners} products={heroProducts} />
+
+      <div className="mq sec-d" aria-label="Cara belanja di toko ini">
+        <div className="tr">{line}</div><div className="tr" aria-hidden="true">{line}</div>
+      </div>
+
+      <section className="band sec-l" aria-labelledby="st">
+        <div className="w">
+          {products.error ? <div className="empty"><h3>Katalog gagal dimuat</h3><p>Coba muat ulang halaman sebentar lagi.</p></div>
+            : products.data.length ? (
+              <ProductRail label="Daftar helm terbaru" head={<div><span className="eyebrow">Katalog</span><h1 id="st" className="d" style={{ fontSize: 'clamp(28px,3.4vw,44px)' }}>Seri terbaru, {month}</h1><p>Geser untuk melihat helm yang sedang tersedia. Klik helm untuk memilih ukuran.</p></div>}>
+                {products.data.map((p) => <ProductCard key={p.id} p={p} reveal={false} />)}
+              </ProductRail>
+            ) : <><h1 id="st" className="d" style={{ fontSize: 'clamp(28px,3.4vw,44px)', marginBottom: 24 }}>Seri terbaru</h1><div className="empty"><h3>Belum ada helm</h3><p>Helm yang ditambahkan di admin akan tampil di sini.</p></div></>}
+          <p style={{ marginTop: 32 }}><Link className="btn" href="/produk">Lihat semua helm <span className="arr" aria-hidden="true">&#8594;</span></Link></p>
         </div>
-        {products.error ? <div className="empty"><h3>Katalog gagal dimuat</h3><p>Coba muat ulang halaman sebentar lagi.</p></div>
-          : products.data.length ? <ProductGrid items={products.data} />
-          : <div className="empty"><h3>Belum ada produk</h3><p>Produk yang ditambahkan di admin akan tampil di sini.</p></div>}
-        <p style={{ marginTop: 40 }}><Link className="btn g" href="/produk">Lihat semua produk</Link></p>
-      </div></section>
-      <section className="band sec-d" id="faq" aria-labelledby="fqh"><div className="w faq fq">
-        <div data-reveal>
-          <h2 id="fqh">Pertanyaan yang sering ditanyakan</h2>
-          <p style={{ marginTop: 16 }}><Link href="/hubungi-kami">Pertanyaan lain? Hubungi kami</Link></p>
+      </section>
+
+      <section className="band sec-d" id="faq" aria-labelledby="fqh">
+        <div className="w faq">
+          <div className="head" data-reveal>
+            <span className="eyebrow">FAQ</span>
+            <h2 id="fqh">Pertanyaan yang sering ditanyakan</h2>
+            <p>Belum menemukan jawabannya? Tanyakan langsung ke admin.</p>
+          </div>
+          <div data-reveal>{FAQ.map(([q, a], k) => <details key={q} name="faq" open={k === 0}><summary>{q}</summary><div className="a">{a}</div></details>)}</div>
+          <p className="more"><Link className="btn g" href="/hubungi-kami">Hubungi kami <span className="arr" aria-hidden="true">&#8594;</span></Link></p>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }} />
         </div>
-        <div data-reveal>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><div className="a">{a}</div></details>)}</div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }} />
-      </div></section>
-      <section className="band sec-l" aria-labelledby="bh"><div className="w">
-        <div className="st" data-reveal><h2 id="bh">Dari blog</h2><Link href="/blog">Semua artikel</Link></div>
-        {posts.data.length ? (
-          <div className="pl">{posts.data.map((p) => (
-            <Link className="pc" data-reveal key={p.id} href={`/blog/${p.slug}`}><span className="note">{fdate(p.published_at)}</span><h3>{p.title}</h3><p className="note">{p.excerpt}</p></Link>
-          ))}</div>
-        ) : <div className="empty"><h3>Belum ada artikel</h3><p>Artikel yang ditulis di admin akan tampil di sini.</p></div>}
-      </div></section>
+      </section>
+
+      <section className="band sec-l" aria-labelledby="bh">
+        <div className="w">
+          <div className="st" data-reveal>
+            <div><span className="eyebrow">Artikel</span><h2 id="bh">Panduan seputar helm</h2><p>Tips memilih ukuran, mengenal jenis helm, dan merawatnya.</p></div>
+            <Link className="link" href="/artikel">Semua artikel <span className="arr" aria-hidden="true">&#8594;</span></Link>
+          </div>
+          {posts.data.length ? <div className="pl">{posts.data.map((p) => <ArticleCard key={p.id} p={p} />)}</div>
+            : <div className="empty"><h3>Belum ada artikel</h3><p>Artikel yang ditulis di admin akan tampil di sini.</p></div>}
+        </div>
+      </section>
     </>
   )
 }

@@ -20,6 +20,9 @@ export type PublicOrder = {
   postal_code: string; shipping_method: string; payment_method: 'Transfer bank' | 'QRIS'; subtotal: number
   shipping_cost: number | null; tracking_number: string; has_proof: boolean; created_at: string; items: OrderItem[]
 }
-export const CATEGORIES: Record<Category, string> = { helm: 'Helm', 'sarung-tangan': 'Sarung tangan', goggle: 'Goggle', aksesoris: 'Aksesoris' }
+// Kategori yang dijual dan ditampilkan di toko. Saat ini hanya helm; kategori lain tetap diizinkan database
+// dan tinggal ditambahkan ke sini bila produknya sudah tersedia.
+export const CATEGORIES: Partial<Record<Category, string>> = { helm: 'Helm' }
+export const SHOP_CATEGORIES = Object.keys(CATEGORIES) as Category[]
 export const ORDER_STATUS = ['Menunggu pembayaran', 'Menunggu verifikasi', 'Dibayar', 'Dikirim', 'Selesai', 'Dibatalkan'] as const
 export const SHIPPING = ['Kurir reguler', 'Kurir kilat', 'Ambil di toko'] as const

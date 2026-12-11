@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PageHead } from '@/components/PageHead'
 
 export const metadata: Metadata = { title: 'Syarat dan ketentuan', description: 'Ketentuan pemesanan, pembayaran, pengiriman, dan penukaran produk.' }
 
@@ -15,9 +16,12 @@ const T: [string, string][] = [
 
 export default function Terms() {
   return (
-    <section className="w band">
-      <h1>Syarat dan ketentuan</h1>
-      <div className="prose" style={{ marginTop: 20 }}>{T.map(([h, t], i) => <div key={h}><h2>{i + 1}. {h}</h2><p>{t}</p></div>)}</div>
-    </section>
+    <>
+      <PageHead title="Syarat dan ketentuan" lead="Aturan pemesanan, pembayaran, pengiriman, dan penukaran ukuran helm." crumbs={[['Syarat dan ketentuan']]} />
+      <section className="band sec-l" style={{ paddingTop: 32 }}><div className="w withtoc">
+        <nav className="toc" aria-label="Daftar isi">{T.map(([h], i) => <a key={h} href={`#sk${i + 1}`}>{h}</a>)}</nav>
+        <div>{T.map(([h, t], i) => <section className="sk" id={`sk${i + 1}`} key={h} data-reveal><h2><span>{i + 1}.</span>{h}</h2><p>{t}</p></section>)}</div>
+      </div></section>
+    </>
   )
 }

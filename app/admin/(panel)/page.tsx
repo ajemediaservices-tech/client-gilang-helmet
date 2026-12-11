@@ -20,7 +20,7 @@ export default async function AdminProducts() {
             <tr key={p.id}>
               <td data-l="Foto"><div className="tn"><ProductImage p={p} sizes="56px" /></div></td>
               <td data-l="Nama">{p.name}</td>
-              <td data-l="Kategori">{CATEGORIES[p.category]}</td>
+              <td data-l="Kategori">{CATEGORIES[p.category] ?? <span className="note">{p.category}, tidak tampil di toko</span>}</td>
               <td data-l="Harga" className="n">{rp(p.price)}</td>
               <td data-l="Stok" className="n">{p.stock}</td>
               <td data-l="Status">{[!p.published && 'Disembunyikan', p.stock <= 0 ? 'Habis' : p.label, p.featured && 'Seri terbaru'].filter(Boolean).join(', ') || '-'}</td>

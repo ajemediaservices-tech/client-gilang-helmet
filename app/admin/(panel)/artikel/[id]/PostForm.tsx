@@ -23,7 +23,7 @@ export function PostForm({ p, storeName }: { p: Partial<Post>; storeName: string
       <div className="f"><label htmlFor="am">Meta description</label><textarea id="am" name="meta_description" required maxLength={170} value={meta} onChange={(e) => setMeta(e.target.value)} style={{ minHeight: 70 }} />
         <p className="hint" aria-live="polite">{meta.length} karakter. Idealnya 120 sampai 160.</p></div>
       <div className="f"><span className="note">Pratinjau hasil pencarian</span>
-        <div className="serp"><div className="note">/blog/{shownSlug || 'slug-artikel'}</div><div style={{ fontSize: 18, fontWeight: 600 }}>{title || 'Judul artikel'}{storeName ? ` | ${storeName}` : ''}</div><div className="note" style={{ fontSize: 14 }}>{meta.slice(0, 160) || 'Meta description'}</div></div></div>
+        <div className="serp"><div className="note">/artikel/{shownSlug || 'slug-artikel'}</div><div style={{ fontSize: 18, fontWeight: 600 }}>{title || 'Judul artikel'}{storeName ? ` | ${storeName}` : ''}</div><div className="note" style={{ fontSize: 14 }}>{meta.slice(0, 160) || 'Meta description'}</div></div></div>
       <div className="f"><label htmlFor="ae">Ringkasan</label><textarea id="ae" name="excerpt" defaultValue={p.excerpt} style={{ minHeight: 70 }} maxLength={300} /><p className="hint">Tampil di daftar blog dan di bawah judul artikel.</p></div>
       <div className="f"><label htmlFor="ab">Isi artikel</label><textarea id="ab" name="body" required defaultValue={p.body} style={{ minHeight: 320 }} />
         <p className="hint">Baris kosong memisahkan paragraf. Awali baris dengan &quot;## &quot; untuk subjudul, &quot;- &quot; untuk daftar. Tautan: [teks](/produk/slug-produk). Tebal: **teks**.</p></div>
